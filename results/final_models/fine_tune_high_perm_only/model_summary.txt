@@ -1,0 +1,61 @@
+Model: "model"
+__________________________________________________________________________________________________
+ Layer (type)                Output Shape                 Param #   Connected to                  
+==================================================================================================
+ input_1 (InputLayer)        [(None, 100, 100, 100, 1)]   0         []                            
+                                                                                                  
+ conv3d (Conv3D)             (None, 50, 50, 50, 16)       5504      ['input_1[0][0]']             
+                                                                                                  
+ conv3d_2 (Conv3D)           (None, 50, 50, 50, 16)       54016     ['input_1[0][0]']             
+                                                                                                  
+ activation (Activation)     (None, 50, 50, 50, 16)       0         ['conv3d[0][0]']              
+                                                                                                  
+ activation_2 (Activation)   (None, 50, 50, 50, 16)       0         ['conv3d_2[0][0]']            
+                                                                                                  
+ conv3d_1 (Conv3D)           (None, 25, 25, 25, 16)       87824     ['activation[0][0]']          
+                                                                                                  
+ conv3d_3 (Conv3D)           (None, 25, 25, 25, 16)       864016    ['activation_2[0][0]']        
+                                                                                                  
+ activation_1 (Activation)   (None, 25, 25, 25, 16)       0         ['conv3d_1[0][0]']            
+                                                                                                  
+ activation_3 (Activation)   (None, 25, 25, 25, 16)       0         ['conv3d_3[0][0]']            
+                                                                                                  
+ concatenate (Concatenate)   (None, 25, 25, 25, 32)       0         ['activation_1[0][0]',        
+                                                                     'activation_3[0][0]']        
+                                                                                                  
+ batch_normalization (Batch  (None, 25, 25, 25, 32)       128       ['concatenate[0][0]']         
+ Normalization)                                                                                   
+                                                                                                  
+ conv3d_4 (Conv3D)           (None, 13, 13, 13, 16)       4112      ['batch_normalization[0][0]'] 
+                                                                                                  
+ conv3d_5 (Conv3D)           (None, 13, 13, 13, 32)       64032     ['conv3d_4[0][0]']            
+                                                                                                  
+ activation_4 (Activation)   (None, 13, 13, 13, 32)       0         ['conv3d_5[0][0]']            
+                                                                                                  
+ conv3d_6 (Conv3D)           (None, 13, 13, 13, 32)       128032    ['activation_4[0][0]']        
+                                                                                                  
+ activation_5 (Activation)   (None, 13, 13, 13, 32)       0         ['conv3d_6[0][0]']            
+                                                                                                  
+ batch_normalization_1 (Bat  (None, 13, 13, 13, 32)       128       ['activation_5[0][0]']        
+ chNormalization)                                                                                 
+                                                                                                  
+ spatial_dropout3d (Spatial  (None, 13, 13, 13, 32)       0         ['batch_normalization_1[0][0]'
+ Dropout3D)                                                         ]                             
+                                                                                                  
+ conv3d_7 (Conv3D)           (None, 7, 7, 7, 32)          8224      ['spatial_dropout3d[0][0]']   
+                                                                                                  
+ flatten (Flatten)           (None, 10976)                0         ['conv3d_7[0][0]']            
+                                                                                                  
+ dense (Dense)               (None, 128)                  1405056   ['flatten[0][0]']             
+                                                                                                  
+ dropout (Dropout)           (None, 128)                  0         ['dense[0][0]']               
+                                                                                                  
+ dense_1 (Dense)             (None, 64)                   8256      ['dropout[0][0]']             
+                                                                                                  
+ dense_2 (Dense)             (None, 1)                    65        ['dense_1[0][0]']             
+                                                                                                  
+==================================================================================================
+Total params: 2629393 (10.03 MB)
+Trainable params: 2481793 (9.47 MB)
+Non-trainable params: 147600 (576.56 KB)
+__________________________________________________________________________________________________
